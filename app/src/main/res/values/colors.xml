@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#cb0a01</color>
+    <color name="colorPrimaryDark">#333333</color>
+    <color name="colorPrimaryYesilay">#ed1c23</color>
+    <color name="colorAccent">#D81B60</color>
+    <color name="scanner_line">#00ceff</color>
+</resources>

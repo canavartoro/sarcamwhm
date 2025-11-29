@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@+id/navigation_package_consignment_sevk">
+
+    <fragment
+        android:id="@+id/navigation_package_consignment_sevk"
+        android:name="com.uyumsoft.sarcamwhm.activities.packageconsignment.ui.sevk.PackageConsignmentFragment"
+        android:label="@string/navigation_package_consignment_sevk"
+        tools:layout="@layout/fragment_package_consignment" />
+
+    <fragment
+        android:id="@+id/navigation_package_consignment_paketdetay"
+        android:name="com.uyumsoft.sarcamwhm.activities.packageconsignment.ui.paketstok.PackageItemFragment"
+        android:label="@string/navigation_package_consignment_paketdetay"
+        tools:layout="@layout/fragment_package_detail" />
+
+    <fragment
+        android:id="@+id/navigation_package_consignment_paketstok"
+        android:name="com.uyumsoft.sarcamwhm.activities.packageconsignment.ui.paketdetay.PackageDetailFragment"
+        android:label="@string/navigation_package_consignment_paketstok"
+        tools:layout="@layout/fragment_package_item" />
+
+    <fragment
+        android:id="@+id/navigation_package_consignment_paketcoz"
+        android:name="com.uyumsoft.sarcamwhm.activities.packageconsignment.ui.paketdetay.PackageDetailFragment"
+        android:label="@string/navigation_package_consignment_paketcoz"
+        tools:layout="@layout/fragment_package_revort" />
+</navigation>

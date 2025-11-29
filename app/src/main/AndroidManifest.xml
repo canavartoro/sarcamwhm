@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.uyumsoft.sarcamwhm">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission
+        android:name="android.permission.INSTALL_PACKAGES"
+        tools:ignore="ProtectedPermissions" />
+
+    <uses-feature android:name="android.hardware.camera" />
+    <uses-feature android:name="android.hardware.camera.autofocus" />
+
+    <application
+        android:allowBackup="true"
+        android:appComponentFactory="android.support.v4.app.CoreComponentFactory"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="true"
+        tools:ignore="AllowBackup,GoogleAppIndexingWarning"
+        tools:replace="android:appComponentFactory"
+        tools:targetApi="p">
+        <activity
+            android:name=".activities.QualityReControlActivity"
+            android:exported="false"
+            android:theme="@style/AppTheme.NoActionBar"/>
+        <activity
+            android:name=".activities.QualityNumuneActivity"
+            android:exported="false"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.PackageInfoActivity"
+            android:exported="false"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.SarcamLocationActivity"
+            android:exported="false"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.QualityControlResultActivity"
+            android:exported="false"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.SelectMasterQMActivity"
+            android:exported="false"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.QualityControlActivity"
+            android:exported="false"
+            android:theme="@style/AppTheme.NoActionBar"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".activities.QualityMenuActivity"
+            android:exported="false"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.SelectSevkiyatActivity"
+            android:exported="true"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.sevkiyat.SevkiyatActivity"
+            android:exported="true"
+            android:label="@string/title_activity_sevkiyat" />
+        <activity
+            android:name=".activities.StokRafDurumuActivity"
+            android:exported="true"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.RafHareketiActivity"
+            android:exported="true"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.SelectRafActivity"
+            android:exported="true"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.StokHareketiActivity"
+            android:exported="true"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.FreeInputActivity"
+            android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activities.SelectReferralOrderActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.SelectSalesPersonActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.palletshipment.PalletShipmentActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.SelectWorderOpDActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.KMKWoAcAddActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".activities.SelectWstationActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.ProductRemainActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.packageconsignment.PackageConsignmentActivity"
+            android:label="@string/title_activity_package_consignment"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activities.ErmasPlakaSevkActivity"
+            android:label="Sevkiyat Plaka Takibi"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.SelectWhouseLocationActivity"
+            android:label="@string/title_activity_whouse_location"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.PackageCountingActivity"
+            android:label="@string/title_activity_package_counting"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.PackageCreateActivity"
+            android:label="@string/title_activity_package_create"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.PackageTransferActivity"
+            android:label="@string/title_activity_package_transfer"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.RevortPackageActivity"
+            android:label="@string/title_activity_revort_package"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.PackageMenuActivity"
+            android:label="@string/title_activity_package_menu"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.OrdersActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activities.ErrorActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activities.selectVehicleActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name="com.notbytes.barcode_reader.BarcodeReaderActivity"
+            android:screenOrientation="portrait" />
+        <activity
+            android:name=".activities.SelectBwhItem"
+            android:label="@string/title_activity_select_bwh_item"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.SelectProject"
+            android:label="@string/title_activity_select_project"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.ItemProcessMenu"
+            android:label="@string/title_activity_item_process_menu"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.AssetCardMenu"
+            android:label="@string/title_activity_asset_card_menu"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.LocationInfo"
+            android:label="@string/title_activity_location_info"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.ItemInfo"
+            android:label="@string/title_activity_item_info"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.BwhItemInfo"
+            android:label="@string/title_activity_bwh_item_info"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.ItemProcess"
+            android:label="@string/title_activity_item_process"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.ConsignmentMenu"
+            android:label="@string/title_activity_consignment_menu"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.PurchaseOrderMenu"
+            android:label="@string/title_activity_purchase_order_menu"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.AssetCardInfo"
+            android:label="@string/title_activity_asset_card_info"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.AssetLocationProcess"
+            android:label="@string/title_activity_asset_location_process"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.SelectAssetLocation"
+            android:label="@string/title_activity_select_asset_location"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.SelectCoEntity"
+            android:label="@string/title_activity_select_co_entity"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.TempDocumentMProcess"
+            android:label="@string/title_activity_temp_document_mprocess"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.SelectDoctra"
+            android:label="@string/title_activity_select_doctra"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.PurchaseOrderWaybill"
+            android:label="@string/title_activity_purchase_order_waybill"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.TempDocumentDProcess"
+            android:label="@string/title_activity_temp_document_dprocess"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.PurchaseOrderDetailProcess"
+            android:label="@string/title_activity_purchase_order_detail_process"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.SelectBranch"
+            android:label="@string/title_activity_select_branch"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.SelectBranchWhouse"
+            android:label="@string/title_activity_select_branch_whouse"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.SelectPackageTypeActivity"
+            android:label="@string/title_activity_select_package_type"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.SelectOrderDetailActivity"
+            android:label="@string/title_activity_select_orderd"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity android:name=".activities.MainMenu" />
+        <activity android:name=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".activities.RecordList"
+            android:label="@string/title_activity_select_branch"
+            android:theme="@style/AppTheme.NoActionBar" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_paths" />
+        </provider>
+    </application>
+
+</manifest>

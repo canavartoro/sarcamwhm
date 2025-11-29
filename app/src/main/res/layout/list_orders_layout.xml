@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <CheckBox
+                android:id="@+id/check_orders"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/textDocNo_orders"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/colorPrimary"
+                android:text="SS-0000000046"
+                android:textAppearance="@style/TextAppearance.AppCompat.Large" />
+
+            <TextView
+                android:id="@+id/textDocDate_orders"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="#81B8D6"
+                android:layout_weight=".3"
+                android:text="2019-05-22"
+                android:textAppearance="@style/TextAppearance.AppCompat.Small" />
+
+            <TextView
+                android:id="@+id/textDueDate_orders"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight=".3"
+                android:text="0001-01-01"
+                android:textAppearance="@style/TextAppearance.AppCompat.Small" />
+
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/textNote1_orders"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#00BCD4"
+                android:text="siparişin master açıklamadısır TESTT" />
+
+            <TextView
+                android:id="@+id/textNote2_orders"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#987713"
+                android:text="siparişin master açıklamadısır TESTT"
+                android:visibility="visible" />
+
+            <TextView
+                android:id="@+id/textNote3_orders"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="siparişin master açıklamadısır TESTT"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:background="#9EA5D1" />
+
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

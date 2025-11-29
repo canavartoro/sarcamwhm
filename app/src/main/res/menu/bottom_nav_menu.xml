@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/navigation_package_consignment_sevk"
+        android:icon="@drawable/ic_done_all_black_24dp"
+        android:title="@string/navigation_package_consignment_sevk" />
+
+    <item
+        android:id="@+id/navigation_package_consignment_paketdetay"
+        android:icon="@drawable/ic_done_all_black_24dp"
+        android:title="@string/navigation_package_consignment_paketdetay" />
+
+    <item
+        android:id="@+id/navigation_package_consignment_paketstok"
+        android:icon="@drawable/ic_move_to_inbox_blue_24dp"
+        android:title="@string/navigation_package_consignment_paketstok" />
+
+    <item
+        android:id="@+id/navigation_package_consignment_paketcoz"
+        android:icon="@drawable/ic_barcode_black_24dp"
+        android:title="@string/navigation_package_consignment_paketcoz" />
+
+</menu>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/navigation_urun"
+        android:icon="@drawable/ic_add_box_blue_24dp"
+        app:showAsAction="ifRoom"
+        android:title="@string/urun_sevkiyat" />
+
+    <item
+        android:id="@+id/navigation_adres"
+        android:icon="@android:drawable/ic_dialog_map"
+        app:showAsAction="ifRoom"
+        android:title="@string/title_adres" />
+
+    <item
+        android:id="@+id/navigation_rafstok"
+        android:icon="@android:drawable/zoom_plate"
+        app:showAsAction="ifRoom"
+        android:title="@string/title_rafstok" />
+
+    <item
+        android:id="@+id/navigation_okutulan"
+        android:icon="@android:drawable/ic_menu_edit"
+        app:showAsAction="ifRoom"
+        android:title="@string/title_okutulan" />
+
+    <item
+        android:id="@+id/navigation_onerilen"
+        android:icon="@android:drawable/ic_menu_info_details"
+        app:showAsAction="ifRoom"
+        android:title="@string/title_onerilen" />
+
+</menu>

@@ -1,0 +1,51 @@
+<resources>
+
+    <!-- Base application theme. -->
+    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+        <!-- Customize your theme here. -->
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+
+    </style>
+
+    <style name="UygunSwitch" parent="Theme.AppCompat.Light.DarkActionBar">
+        <item name="colorPrimary">#9BD1A6</item>
+        <item name="colorAccent">#3FE622</item>
+        <item name="colorControlNormal">#CCEACD</item>
+        <item name="colorControlActivated">#11B60B</item>
+        <!-- Inactive thumb color -->
+        <item name="colorSwitchThumbNormal">#BBD1C0</item>
+        <!-- Inactive track color(30% transparency) -->
+        <item name="android:colorForeground">#C8E4C5</item>
+        <item name="android:textColor">#A1E4AA</item>
+        <item name="android:textSize">9dp</item>
+    </style>
+
+    <style name="UygunsuzSwitch" parent="Theme.AppCompat.Light.DarkActionBar">
+        <item name="colorPrimary">#F3A7A3</item>
+        <item name="colorAccent">#E14F4F</item>
+        <item name="colorControlActivated">#EF1D1D</item>
+        <item name="colorControlNormal">#E6C4C4</item>
+        <!-- Inactive thumb color -->
+        <item name="colorSwitchThumbNormal">#D6B3B3</item>
+        <!-- Inactive track color(30% transparency) -->
+        <item name="android:colorForeground">@color/colorPrimary</item>
+        <item name="android:textColor">#D61D7E</item>
+        <item name="android:textSize">9dp</item>
+    </style>
+
+
+
+
+    <style name="AppTheme.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
+
+    <style name="AppTheme.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
+
+
+</resources>
