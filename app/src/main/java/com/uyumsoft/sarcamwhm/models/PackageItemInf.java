@@ -267,4 +267,38 @@ public class PackageItemInf implements IPackageInfo {
     public void setREFERRAL_DTL_ID(int i) {
         this.REFERRAL_DTL_ID = i;
     }
+
+    public PackageItemInf cloneItem() {
+        PackageItemInf cln = new PackageItemInf();
+        cln.setITEM_CODE(ITEM_CODE);
+        cln.setITEM_NAME(ITEM_NAME);
+        cln.setITEM_ID(ITEM_ID);
+        cln.setPACKAGE_NO(PACKAGE_NO);
+        cln.setPACKAGE_M_ID(PACKAGE_M_ID);
+        cln.setQTY(QTY);
+        cln.setUNIT_CODE(UNIT_CODE);
+        cln.setUNIT_ID(UNIT_ID);
+        cln.setQTY_FREE_PRM(QTY_FREE_PRM);
+        cln.setFREE_PRM_CODE(FREE_PRM_CODE);
+        cln.setQUALITY_CODE(QUALITY_CODE);
+        cln.setQUALITY_ID(QUALITY_ID);
+        cln.setCOLOR_CODE(COLOR_CODE);
+        cln.setCOLOR_ID(COLOR_ID);
+        cln.setLOT_CODE(LOT_CODE);
+        cln.setLOT_ID(LOT_ID);
+        cln.setITEM_ATTRIBUTE1_ID(ITEM_ATTRIBUTE1_ID);
+        cln.setITEM_ATTRIBUTE1_CODE(ITEM_ATTRIBUTE1_CODE);
+        cln.setITEM_ATTRIBUTE2_ID(ITEM_ATTRIBUTE2_ID);
+        cln.setITEM_ATTRIBUTE2_CODE(ITEM_ATTRIBUTE2_CODE);
+        cln.setITEM_ATTRIBUTE3_ID(ITEM_ATTRIBUTE3_ID);
+        cln.setITEM_ATTRIBUTE3_CODE(ITEM_ATTRIBUTE3_CODE);
+        cln.setFREE_PRMM_ID(FREE_PRMM_ID);
+        cln.setTOLERANCE_MAX_SO(TOLERANCE_MAX_SO);
+        cln.setTOLERANCE_MIN_SO(TOLERANCE_MIN_SO);
+        cln.setMASTER_PACKAGE_M_ID(MASTER_PACKAGE_M_ID);
+        cln.setSOURCE_D_ID(SOURCE_D_ID);
+        cln.setSOURCE_M_ID(SOURCE_M_ID);
+        cln.setREFERRAL_DTL_ID(REFERRAL_DTL_ID);
+        return cln;
+    }
 }

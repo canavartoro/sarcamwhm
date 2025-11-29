@@ -1,5 +1,7 @@
 package com.uyumsoft.sarcamwhm.rest;
 
+import android.os.StrictMode;
+
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
@@ -26,6 +28,11 @@ public class restClient {
 
     public final String ISO_FORMAT = "yyyy-MM-dd'T'HH:mm:ssZ";
     public final String DATE_FORMAT = "yyyy-MM-dd";
+    private String errorMessage = null;
+
+    public String getErrorMessage() {
+        return errorMessage;
+    }
 
     private static restClient instance = new restClient();
 
@@ -76,6 +83,55 @@ public class restClient {
                 .build();
 
         return request;
+    }
+
+    public Object call(restParam param, final Class<?> clas) {
+        try {
+            OkHttpClient client = createHttpClient();
+            Request request = createRequest(param);
+            StrictMode.setThreadPolicy(new StrictMode.ThreadPolicy.Builder().permitAll().build());
+            Response response = client.newCall(request).execute();
+            if (response != null) {
+                if (response.isSuccessful()) {
+                    String responseBodyString = null;
+                    try {
+                        //Type jsonType = new TypeToken<JsonResult<PackageTempAddItemResult>>(){}.getType();
+                        //Type jsonType = TypeToken.get(clas).getType();
+                        Type jsonType = TypeToken.getParameterized(JsonResult.class, clas).getType();
+                        responseBodyString = response.body().string();
+                        Object jsonresult = getGson().fromJson(responseBodyString, jsonType);
+                        return jsonresult;
+                    } catch (Exception exception) {
+                        exception.printStackTrace();
+                        try {//sunucu tarafinda hataya dusunce serilize hatasi aliyoruz
+                            if (responseBodyString != null) {
+                                Type jsType = TypeToken.getParameterized(JsonResult.class, String.class).getType();
+                                Object jsresult = getGson().fromJson(responseBodyString, jsType);
+                                if (jsresult != null) {
+                                    return jsresult;
+                                }
+                            }
+                        } catch (Exception e) {
+                            errorMessage = e.getMessage();
+                            e.printStackTrace();
+                            return null;
+                        }
+                        errorMessage = exception.getMessage().toString();
+                        exception.printStackTrace();
+                        return null;
+                    }
+                }
+                else {
+                    errorMessage = response.message();
+                    return null;
+                }
+            }
+        } catch (Exception exc) {
+            errorMessage = exc.getMessage().toString();
+            exc.printStackTrace();
+            return null;
+        }
+        return null;
     }
 
     public void execute(restParam param, final RestCallback callback, final Class<?> clas) {

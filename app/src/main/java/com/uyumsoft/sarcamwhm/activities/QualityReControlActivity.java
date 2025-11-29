@@ -218,7 +218,7 @@ public class QualityReControlActivity extends AppCompatActivity {
             @Override
             public void run() {
                 if (progress != null) progress.dismiss();
-                getMainHelper().CallToastMessage(getApplicationContext(), message);
+                getMainHelper().CallAlertMessage(QualityReControlActivity.this, message);
             }
         });
     }

@@ -11,6 +11,8 @@ import android.content.SharedPreferences;
 import android.content.pm.ActivityInfo;
 import android.os.AsyncTask;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
@@ -31,6 +33,9 @@ import com.uyumsoft.sarcamwhm.helper.MainHelper;
 import com.uyumsoft.sarcamwhm.helper.*;
 import com.uyumsoft.sarcamwhm.interfaces.*;
 import com.uyumsoft.sarcamwhm.models.*;
+import com.uyumsoft.sarcamwhm.rest.JsonResult;
+import com.uyumsoft.sarcamwhm.rest.SelectParam;
+import com.uyumsoft.sarcamwhm.rest.restClient;
 
 import org.ksoap2.serialization.PropertyInfo;
 
@@ -451,6 +456,59 @@ public class PackageTransferActivity extends AppCompatActivity {
         t.getList("searchPackageMethod", piList, PackageDetailModel.class);
     }
 
+    public void getBarcodeControl(PackageDetailModel packageInf) {//todo getpackageinf
+
+        try {
+
+            SelectParam param = new SelectParam();
+            param.setAction("QualityReControlGetMethod");
+            param.setToken(token);
+            param.setInfoId(4);
+            param.setSearchEntity(editPackageNo.getText().toString());
+
+            restClient.getInstance().execute(param, new RestCallback() {
+                @Override
+                public void onFailure(Exception e) {
+                    if (progress != null) progress.dismiss();
+                    runOnUiThread(() -> {
+                        showMessage("Sunucu hatasi! " + e.getMessage());
+//                        mainHelper.CallAlertMessage(PackageCountingActivity.this, "Sunucu hatasi! " + e.getMessage());
+                    });
+                }
+
+                @Override
+                public void onResponse(Object jsonresult) {
+                    if (progress != null) progress.dismiss();
+                    final JsonResult<Integer> result = (JsonResult<Integer>) jsonresult;
+                    if (result != null) {
+                        runOnUiThread(() -> {
+                            if (result.getStatus()) {
+                                packageList.add(packageInf);
+                                textCaption.setText(packageList.size() + " barkod");
+                                editPackageNo.setText("");
+                                editPackageNo.requestFocus();
+                                packageAdapter = new PackageAdapter(PackageTransferActivity.this, packageList, false);
+                                listView.setAdapter(packageAdapter);
+                            } else {
+                                showMessage("Sunucu hatasi! " + result.getMessage());
+//                            mainHelper.CallAlertMessage(PackageCountingActivity.this, "Sunucu hatasi! " + result.getMessage());
+                            }
+                        });
+                    } else {
+                        runOnUiThread(() -> {
+
+                            showMessage("Sunucu hatasi! ");
+//                            mainHelper.CallAlertMessage(PackageCountingActivity.this, "Sunucu hatasi! " + result.getMessage());
+                        });
+                    }
+                }
+            }, Integer.class);
+        } catch (Exception exception) {
+            exception.printStackTrace();
+        }
+        editPackageNo.setText("");
+    }
+
     public void searchPackageMethod() {
         if (editPackageNo.getText() == null || editPackageNo.getText().toString().equalsIgnoreCase("")) {
             return;
@@ -517,12 +575,7 @@ public class PackageTransferActivity extends AppCompatActivity {
                         } else {
                             packageInf.LineNo = 10;
                         }
-                        packageList.add(packageInf);
-                        textCaption.setText(packageList.size() + " barkod");
-                        editPackageNo.setText("");
-                        editPackageNo.requestFocus();
-                        packageAdapter = new PackageAdapter(PackageTransferActivity.this, packageList, false);
-                        listView.setAdapter(packageAdapter);
+                        getBarcodeControl(packageInf);
                     } else {
                         mainHelper.CallAlertMessage(PackageTransferActivity.this, result.ErrorMessage);
                         editPackageNo.setText("");
@@ -540,6 +593,16 @@ public class PackageTransferActivity extends AppCompatActivity {
         }, mainHelper);
         progress.show();
         t.getList("searchPackageMethod", piList, PackageDetailModel.class);
+    }
+
+    private void showMessage(final String message) {
+        new Handler(Looper.getMainLooper()).post(new Runnable() {
+            @Override
+            public void run() {
+                if (progress != null) progress.dismiss();
+                mainHelper.CallAlertMessage(PackageTransferActivity.this, message);
+            }
+        });
     }
 
     private View.OnTouchListener touchListener = new View.OnTouchListener() {

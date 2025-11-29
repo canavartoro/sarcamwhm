@@ -7,6 +7,8 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.ActivityInfo;
 import android.os.AsyncTask;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.PersistableBundle;
 import android.os.Bundle;
 import android.util.Log;
@@ -20,9 +22,12 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.reflect.TypeToken;
 import com.uyumsoft.sarcamwhm.R;
 import com.uyumsoft.sarcamwhm.activities.palletshipment.PalletShipmentActivity;
+import com.uyumsoft.sarcamwhm.activities.sevkiyat.SevkiyatActivity;
 import com.uyumsoft.sarcamwhm.adapters.SelectBranchAdapter;
+import com.uyumsoft.sarcamwhm.adapters.SelectBranchWhouseAdapter;
 import com.uyumsoft.sarcamwhm.common.UserParamUtility;
 import com.uyumsoft.sarcamwhm.helper.MainHelper;
 import com.uyumsoft.sarcamwhm.helper.ScreenHelper;
@@ -41,6 +46,7 @@ import com.uyumsoft.sarcamwhm.helper.QueryHelper;
 import com.uyumsoft.sarcamwhm.interfaces.OnCustomQueryEventListener;
 import com.uyumsoft.sarcamwhm.models.ServiceResultModel;
 import com.uyumsoft.sarcamwhm.rest.JsonResult;
+import com.uyumsoft.sarcamwhm.rest.RafSayimDetay;
 import com.uyumsoft.sarcamwhm.rest.SelectParam;
 import com.uyumsoft.sarcamwhm.rest.restClient;
 
@@ -100,6 +106,9 @@ public class MainMenu extends AppCompatActivity {
         findViewById(R.id.btnInput).setOnClickListener(view -> {
             Intent intent = new Intent(getApplicationContext(), FreeInputActivity.class);
             startActivity(intent);
+
+//testMethod();
+
         });
 
         btnPackage = findViewById(R.id.btnPackage);
@@ -682,5 +691,34 @@ public class MainMenu extends AppCompatActivity {
             exception.printStackTrace();
         }
 
+    }
+
+    private void testMethod() {
+        SelectParam param = new SelectParam();
+        param.setToken(token);
+        param.setAction("PrintTestMethod");
+
+        restClient.getInstance().execute(param, new RestCallback() {
+            @Override
+            public void onFailure(Exception e) {
+                e.printStackTrace();
+                final String err = e.getMessage();
+                runOnUiThread(() -> {
+                    ScreenHelper.showAlert(MainMenu.this, err, "Hata!");
+                });
+            }
+
+            @Override
+            public void onResponse(Object jsonresult) {
+                final JsonResult<Boolean> result = (JsonResult<Boolean>) jsonresult;
+                new Handler(Looper.getMainLooper()).post(new Runnable() {
+                    @Override
+                    public void run() {
+                        ScreenHelper.showAlert(MainMenu.this, result.getMessage(), "Hata!");
+                    }
+                });
+            }
+        }, new TypeToken<JsonResult<Boolean>>() {
+        }.getType());
     }
 }

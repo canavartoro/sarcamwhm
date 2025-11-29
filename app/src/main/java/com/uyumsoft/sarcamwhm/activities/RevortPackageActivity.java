@@ -221,6 +221,15 @@ public class RevortPackageActivity extends AppCompatActivity {
             token = new Gson().fromJson(mainPreferences.getString("token", ""), MobileToken.class);
         }
 
+        if (mainPreferences.getString("branchWhouse", "") != null) {
+            whouseModel = new Gson().fromJson(mainPreferences.getString("branchWhouse", ""), BranchWhouseModel.class);
+            if (whouseModel != null && whouseModel.getWhouseId() > 0) {
+                token.setWhouseId(whouseModel.WhouseId);
+                editWhouseCode.setText(whouseModel.WhouseCode);
+                textWhouseName.setText(whouseModel.WhouseName);
+            }
+        }
+
 
         swipeRefreshLayout = findViewById(R.id.swiperefresh_package_revort);
         swipeRefreshLayout.setOnRefreshListener(new SwipeRefreshLayout.OnRefreshListener() {
@@ -230,7 +239,7 @@ public class RevortPackageActivity extends AppCompatActivity {
                     //toro depo secilince ambalajlari getir
                     editWhouseCode.setText(whouseModel.WhouseCode);
                     textWhouseName.setText(whouseModel.WhouseName);
-                    getPackages();
+                    //getPackages();
                 }
             }
         });
@@ -376,18 +385,20 @@ public class RevortPackageActivity extends AppCompatActivity {
                     } else {
                         Boolean finded = false;
                         for (int loop = 0; loop < packageList.size(); loop++) {
-                            mainHelper.CallAlertMessage(RevortPackageActivity.this, "Ambalaj listede ekli!");
                             if (packageList.get(loop).PackageNo.equalsIgnoreCase(packageInf.PackageNo)) {
                                 packageList.get(loop).Selected = !packageList.get(loop).Selected;
                                 finded = true;
                                 break;
                             }
                         }
-                        if (finded) return;
+                        if (finded) {
+                            mainHelper.CallAlertMessage(RevortPackageActivity.this, "Ambalaj listede ekli!");
+                            return;
+                        }
                     }
                     packageInf.Selected = true;
                     packageList.add(packageInf);
-                    PackageAdapter myAdapter = new PackageAdapter(RevortPackageActivity.this, result.Result, true);
+                    PackageAdapter myAdapter = new PackageAdapter(RevortPackageActivity.this, packageList, true);
                     listView.setAdapter(myAdapter);
                 } else {
                     mainHelper.CallAlertMessage(RevortPackageActivity.this, result.ErrorMessage);

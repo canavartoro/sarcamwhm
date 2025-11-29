@@ -110,6 +110,13 @@
                         tools:ignore="TouchTargetSizeCheck" />
 
                     <Button
+                        android:id="@+id/btnreload"
+                        android:layout_width="35dp"
+                        android:layout_height="35dp"
+                        android:background="@drawable/ic_refresh_black_24dp"
+                        tools:ignore="SpeakableTextPresentCheck,TouchTargetSizeCheck" />
+
+                    <Button
                         android:id="@+id/btnBtn_Exit_palletshipment"
                         style="@style/Widget.AppCompat.Button.Colored"
                         android:layout_width="wrap_content"
@@ -228,7 +235,7 @@
 
                     <EditText
                         android:id="@+id/Tx_Miktar_palletshipment"
-                        android:layout_width="100dp"
+                        android:layout_width="60dp"
                         android:layout_height="match_parent"
                         android:ems="10"
                         android:focusable="false"

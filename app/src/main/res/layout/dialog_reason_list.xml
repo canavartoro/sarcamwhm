@@ -39,24 +39,15 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
 
-                <TextView
-                    android:id="@+id/lblnot"
-                    android:layout_width="50dp"
-                    android:layout_height="wrap_content"
-                    android:ems="10"
-                    android:hint="Not:"
-                    android:inputType="textPersonName"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
-
                 <EditText
                     android:id="@+id/txtnot"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:minLines="6"
                     android:ems="10"
-                    android:hint=""
-                    android:inputType="textPersonName"
+                    android:inputType="textMultiLine"
+                    android:hint="Açıklama"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 

@@ -87,6 +87,7 @@ public class ReferralInfo {
     }
 
     public String getTransport_type_code() {
+        if (transport_type_code == null)return  "";
         return transport_type_code;
     }
 
@@ -111,6 +112,7 @@ public class ReferralInfo {
     }
 
     public String getTransporter_code() {
+        if (transporter_code == null)return  "";
         return transporter_code;
     }
 

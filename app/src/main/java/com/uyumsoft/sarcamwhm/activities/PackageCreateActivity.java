@@ -262,12 +262,9 @@ public class PackageCreateActivity extends AppCompatActivity {
             return false;
         });
 
-        findViewById(R.id.btnBarcodeRaf).setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent launchIntent = BarcodeReaderActivity.getLaunchIntent(PackageCreateActivity.this, true, false);
-                PackageCreateActivity.this.startActivityForResult(launchIntent, 1209);
-            }
+        findViewById(R.id.btnBarcodeRaf).setOnClickListener(view -> {
+            Intent launchIntent = BarcodeReaderActivity.getLaunchIntent(PackageCreateActivity.this, true, false);
+            PackageCreateActivity.this.startActivityForResult(launchIntent, 1209);
         });
 
         findViewById(R.id.btnSearch_package_type).setOnClickListener(view -> {
@@ -353,6 +350,8 @@ public class PackageCreateActivity extends AppCompatActivity {
         SelectParam param = new SelectParam();
         param.setToken(token);
         param.setFilter(editPackageNo.getText().toString());
+        if (createdPackage != null)
+            param.setInfoId(createdPackage.PackageMId);
         param.setAction("SendDirectReport2Method");
         restClient.getInstance().execute(param, new RestCallback() {
             @Override
@@ -730,6 +729,14 @@ public class PackageCreateActivity extends AppCompatActivity {
         QueryHelper<PackageDetailModel> t = new QueryHelper<PackageDetailModel>((OnCustomQueryEventListener<PackageDetailModel>) result -> {
             if (result != null) {
                 if (result.Success) {
+                    //mainHelper.CallAlertMessage(PackageCreateActivity.this, "Belge kaydedildi " + result.ErrorMessage);
+                    //Intent intent = getIntent();
+                    //finish();
+                    //startActivity(intent);
+
+                    //ekrani yenileme
+                    //mainHelper.DeleteDialogHepler(PackageCreateActivity.this,"OK","Belge kaydedildi " + result.ErrorMessage, this::recreate);
+
                     btnSavePackage_package_create.setEnabled(false);
                     if (result.Result != null && result.Result.size() > 0) {
                         createdPackage = result.Result.get(0);
